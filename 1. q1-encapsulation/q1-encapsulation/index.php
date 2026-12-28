@@ -32,13 +32,15 @@ try {
 }
 
 try {
-    $s = $record->scores;
+    $privateProp = 'scores';
+    $s = $record->$privateProp;
 } catch (Error $e) {
     echo 'Caught private $scores access: ' . $e->getMessage() . PHP_EOL;
 }
 
 try {
-    $record->studentId = '99999999';
+    $readonlyProp = 'studentId';
+    $record->$readonlyProp = '99999999';
 } catch (Error $e) {
     echo 'Caught readonly $studentId edit: ' . $e->getMessage() . PHP_EOL;
 }
